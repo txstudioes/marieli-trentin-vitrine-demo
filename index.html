@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Marieli Trentin: regeneração capilar, sobrancelhas e laser em Caxias do Sul, RS. Regeneração com exossomos, protocolo EXOHAIR e remoção a laser." />
+    <link rel="icon" href="data:," />
+    <title>Marieli Trentin — Vitrine DEMO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f9fc;
+        --surface: #ffffff;
+        --surface-2: #e7f0f6;
+        --ink: #2b3f4e;
+        --ink-soft: #677d8a;
+        --slate: #4d6f84;
+        --slate-deep: #39586c;
+        --gold: #b98a4b;
+        --gold-soft: #d9b98a;
+        --line: #dbe7ee;
+        --demo-bg: #e3eef5;
+        --demo-ink: #39586c;
+        --radius: 12px;
+      }
+      :root[data-theme="dark"] {
+        --bg: #0b0c0d;
+        --surface: #16181a;
+        --surface-2: #1e2124;
+        --ink: #f1f3f4;
+        --ink-soft: #a6adb2;
+        --slate: #bccfd8;
+        --slate-deep: #9db4c0;
+        --gold: #d2a35f;
+        --gold-soft: #8a6a3e;
+        --line: #2b2f32;
+        --demo-bg: #131516;
+        --demo-ink: #e8eef1;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Jost", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      img { display: block; max-width: 100%; }
+      a { color: inherit; }
+      .wrap { width: min(1060px, 100% - 2rem); margin-inline: auto; }
+
+      /* Faixa de demonstração */
+      .demo-bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--demo-bg);
+        color: var(--demo-ink);
+        border-bottom: 2px solid var(--gold);
+        text-align: center;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        padding: 0.5rem 1rem;
+      }
+
+      /* Cabeçalho da loja */
+      .store-head {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .store-head-in {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.1rem 0;
+        flex-wrap: wrap;
+      }
+      .store-avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--gold-soft);
+        flex: none;
+      }
+      .store-id { flex: 1 1 220px; min-width: 0; }
+      .store-id h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.9rem;
+        line-height: 1.05;
+        margin: 0;
+        color: var(--ink);
+      }
+      .store-id .store-sub {
+        margin: 0.15rem 0 0;
+        font-size: 0.95rem;
+        color: var(--ink-soft);
+      }
+      .store-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.2rem;
+        margin-top: 0.35rem;
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+      }
+      .store-meta strong { color: var(--ink); font-weight: 600; }
+      .store-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 44px;
+        padding: 0.55rem 1.25rem;
+        border-radius: 8px;
+        font-family: "Jost", sans-serif;
+        font-size: 0.98rem;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid var(--slate);
+        transition: background 0.15s ease, color 0.15s ease;
+        cursor: pointer;
+      }
+      .btn-solid { background: var(--slate); color: #f2f7f9; }
+      .btn-solid:hover { background: var(--slate-deep); }
+      .btn-ghost { background: transparent; color: var(--slate); }
+      .btn-ghost:hover { background: var(--surface-2); }
+      :root[data-theme="dark"] .btn-solid { color: #14202a; }
+
+      /* Categorias */
+      .cat-nav {
+        position: sticky;
+        top: 35px;
+        z-index: 15;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .cat-row {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        padding: 0.7rem 0;
+        scrollbar-width: none;
+      }
+      .cat-row::-webkit-scrollbar { display: none; }
+      .chip {
+        flex: none;
+        min-height: 40px;
+        padding: 0.45rem 1.1rem;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink-soft);
+        font-family: "Jost", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .chip:hover { border-color: var(--gold-soft); color: var(--ink); }
+      .chip[aria-pressed="true"] {
+        background: var(--slate);
+        border-color: var(--slate);
+        color: #f2f7f9;
+      }
+      :root[data-theme="dark"] .chip[aria-pressed="true"] { color: #14202a; }
+
+      /* Busca */
+      .busca { padding: 1rem 0 0; }
+      .busca input {
+        width: 100%;
+        min-height: 48px;
+        padding: 0.7rem 1.1rem;
+        font-family: "Jost", sans-serif;
+        font-size: 1rem;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        outline: none;
+      }
+      .busca input::placeholder { color: var(--ink-soft); }
+      .busca input:focus { border-color: var(--gold); }
+
+      /* Seções */
+      section { padding: 1.8rem 0 0.4rem; }
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+      h2 {
+        font-family: "Jost", sans-serif;
+        font-weight: 600;
+        font-size: 1.3rem;
+        letter-spacing: 0.01em;
+        margin: 0;
+        color: var(--ink);
+      }
+      .section-head .count { font-size: 0.9rem; color: var(--ink-soft); }
+
+      /* Grade de tratamentos */
+      .grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.15rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+      .card .cat {
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 600;
+      }
+      .card h3 {
+        font-size: 1.12rem;
+        font-weight: 600;
+        margin: 0;
+        line-height: 1.25;
+        color: var(--ink);
+      }
+      .card p { margin: 0; font-size: 0.95rem; color: var(--ink-soft); flex: 1; }
+      .card-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+        margin-top: 0.6rem;
+      }
+      .price { font-weight: 600; font-size: 1.05rem; color: var(--ink); }
+      .btn-small { min-height: 42px; padding: 0.45rem 1.15rem; font-size: 0.95rem; }
+
+      /* Galeria de evoluções */
+      .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+      figure.photo {
+        margin: 0;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      figure.photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+      figure.photo figcaption { padding: 0.7rem 0.9rem 0.85rem; }
+      figure.photo figcaption strong {
+        display: block;
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.3;
+      }
+      figure.photo figcaption span { font-size: 0.88rem; color: var(--ink-soft); }
+
+      /* Informações da loja */
+      .info-strip {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.2rem 1.25rem;
+        display: grid;
+        gap: 1rem;
+      }
+      .info-item { display: grid; gap: 0.1rem; }
+      .info-item .label {
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 600;
+      }
+      .info-item a { color: var(--ink); font-weight: 500; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+
+      footer {
+        margin-top: 2.2rem;
+        border-top: 1px solid var(--line);
+        padding: 1.3rem 0 1.8rem;
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+      }
+      footer a { color: var(--ink); font-weight: 500; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+
+      /* Botão de troca de tema (branca / preta) */
+      .theme-toggle {
+        position: fixed;
+        right: 1rem;
+        bottom: calc(1rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        z-index: 30;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 48px;
+        padding: 0.6rem 1.2rem;
+        border-radius: 999px;
+        border: 1px solid var(--gold);
+        background: var(--surface);
+        color: var(--ink);
+        font-family: "Jost", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 4px 18px rgba(20, 32, 42, 0.18);
+      }
+      .theme-toggle:hover { background: var(--surface-2); }
+      .theme-toggle .dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 1px solid var(--gold);
+        background: linear-gradient(90deg, #ffffff 50%, #111111 50%);
+        flex: none;
+      }
+
+      @media (min-width: 720px) {
+        .grid { grid-template-columns: 1fr 1fr; }
+        .gallery { grid-template-columns: repeat(3, 1fr); }
+        .info-strip { grid-template-columns: repeat(3, 1fr); }
+        .store-avatar { width: 88px; height: 88px; }
+        .store-id h1 { font-size: 2.2rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-bar">Demonstração</div>
+
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="theme-toggle-label">Ver versão preta</span>
+    </button>
+
+    <header class="store-head">
+      <div class="wrap store-head-in">
+        <img class="store-avatar" src="assets/01-foto.jpg" alt="Marieli Trentin no espaço da clínica" />
+        <div class="store-id">
+          <h1>Marieli Trentin</h1>
+          <p class="store-sub">Regeneração Capilar, Sobrancelhas e Laser · Estética regenerativa e integrativa</p>
+          <div class="store-meta">
+            <span><strong>Caxias do Sul, RS</strong></span>
+            <span>★ <strong>4,8</strong> no Google · 25 avaliações</span>
+            <span><strong>6.442</strong> seguidores no Instagram</span>
+            <span>Protocolo <strong>EXOHAIR</strong></span>
+          </div>
+        </div>
+        <div class="store-actions">
+          <a class="btn btn-solid" href="https://bio.site/marielitrentinbeauty" target="_blank" rel="noopener">Agendar</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/marielitrentin_clinic" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </header>
+
+    <nav class="cat-nav" aria-label="Categorias de tratamentos">
+      <div class="wrap cat-row" role="group" aria-label="Filtrar tratamentos">
+        <button class="chip" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        <button class="chip" type="button" data-filter="capilar" aria-pressed="false">Capilar</button>
+        <button class="chip" type="button" data-filter="sobrancelhas" aria-pressed="false">Sobrancelhas</button>
+        <button class="chip" type="button" data-filter="barba" aria-pressed="false">Barba</button>
+        <button class="chip" type="button" data-filter="laser" aria-pressed="false">Laser</button>
+        <button class="chip" type="button" data-filter="cilios" aria-pressed="false">Cílios</button>
+        <button class="chip" type="button" data-filter="maquiagem" aria-pressed="false">Maquiagem</button>
+      </div>
+    </nav>
+
+    <div class="wrap">
+      <div class="busca">
+        <input type="search" id="campo-busca" placeholder="Buscar tratamento" aria-label="Buscar tratamento" autocomplete="off" />
+      </div>
+    </div>
+
+    <main>
+      <section aria-labelledby="titulo-tratamentos">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="titulo-tratamentos">Tratamentos</h2>
+            <span class="count" id="treatments-count">9 itens</span>
+          </div>
+          <div class="grid" id="treatments-grid">
+            <article class="card" data-cat="capilar">
+              <span class="cat">Capilar</span>
+              <h3>Regeneração capilar com exossomos</h3>
+              <p>Protocolo EXOHAIR de regeneração capilar com exossomos, voltado para crescimento e densidade dos fios.</p>
+              <div class="card-foot">
+                <span class="price">Consultar valor</span>
+                <a class="btn btn-solid btn-small" href="https://bio.site/marielitrentinbeauty" target="_blank" rel="noopener">Agendar</a>
+              </div>
+            </article>
+            <article class="card" data-cat="sobrancelhas">
+              <span class="cat">Sobrancelhas</span>
+              <h3>Regeneração de sobrancelha</h3>
+              <p>Regeneração com exossomos para as sobrancelhas, para recuperar falhas e dar mais densidade aos fios.</p>
+              <div class="card-foot">
+                <span class="price">Consultar valor</span>
+                <a class="btn btn-solid btn-small" href="https://bio.site/marielitrentinbeauty" target="_blank" rel="noopener">Agendar</a>
+              </div>
+            </article>
+            <article class="card" data-cat="barba">
+              <span class="cat">Barba</span>
+              <h3>Regeneração de barba</h3>
+              <p>Regeneração com exossomos para a barba, indicada para quem tem falhas e quer mais preenchimento.</p>
+              <div class="card-foot">
+                <span class="price">Consultar valor</span>
+                <a class="btn btn-solid btn-small" href="https://bio.site/marielitrentinbeauty" target="_blank" rel="noopener">Agendar</a>
+              </div>
+            </article>
+            <article class="card" data-cat="laser">
+              <span class="cat">Laser</span>
+              <h3>Remoção a laser 3D Pro</h3>
+              <p>Remoção a laser 3D Pro feita na clínica. Os detalhes do procedimento são passados na avaliação.</p>
+              <div class="card-foot">
+                <span class="price">Consultar valor</span>
+                <a class="btn btn-solid btn-small" href="https://bio.site/marielitrentinbeauty" target="_blank" rel="noopener">Agendar</a>
+              </div>
+            </article>
+            <article class="card" data-cat="sobrancelhas">
+              <span class="cat">Sobrancelhas</span>
+              <h3>Reconstrução de sobrancelhas — Repair Brows</h3>
+              <p>Reconstrução de sobrancelhas pelo método Repair Brows, para recuperar falhas e redesenhar o olhar.</p>
+              <div class="card-foot">
+                <span class="price">Consultar valor</span>
+                <a class="btn btn-solid btn-small" href="https://bio.site/marielitrentinbeauty" target="_blank" rel="noopener">Agendar</a>
+              </div>
+            </article>
+            <article class="card" data-cat="sobrancelhas">
+              <span class="cat">Sobrancelhas</span>
+              <h3>Micropigmentação fio a fio</h3>
+              <p>Micropigmentação fio a fio nas técnicas ombré e wave, para sobrancelhas com efeito natural.</p>
+              <div class="card-foot">
+                <span class="price">Consultar valor</span>
+                <a class="btn btn-solid btn-small" href="https://bio.site/marielitrentinbeauty" target="_blank" rel="noopener">Agendar</a>
+              </div>
+            </article>
+            <article class="card" data-cat="sobrancelhas">
+              <span class="cat">Sobrancelhas</span>
+              <h3>Nanopigmentação</h3>
+              <p>Nanopigmentação de sobrancelhas, com fios finos e efeito suave. Valor definido após a avaliação.</p>
+              <div class="card-foot">
+                <span class="price">Consultar valor</span>
+                <a class="btn btn-solid btn-small" href="https://bio.site/marielitrentinbeauty" target="_blank" rel="noopener">Agendar</a>
+              </div>
+            </article>
+            <article class="card" data-cat="cilios">
+              <span class="cat">Cílios</span>
+              <h3>Alongamento de cílios</h3>
+              <p>Alongamento de cílios em volume russo ou fios de seda, para um olhar mais marcado.</p>
+              <div class="card-foot">
+                <span class="price">Consultar valor</span>
+                <a class="btn btn-solid btn-small" href="https://bio.site/marielitrentinbeauty" target="_blank" rel="noopener">Agendar</a>
+              </div>
+            </article>
+            <article class="card" data-cat="maquiagem">
+              <span class="cat">Maquiagem</span>
+              <h3>Maquiagem para ocasiões</h3>
+              <p>Maquiagem para ocasiões especiais, feita na clínica. Agende com antecedência.</p>
+              <div class="card-foot">
+                <span class="price">Consultar valor</span>
+                <a class="btn btn-solid btn-small" href="https://bio.site/marielitrentinbeauty" target="_blank" rel="noopener">Agendar</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-evolucoes">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="titulo-evolucoes">Evoluções</h2>
+            <span class="count">Fotos reais do Instagram da clínica</span>
+          </div>
+          <div class="gallery">
+            <figure class="photo">
+              <img src="assets/03-exohair-2-sessoes.jpg" alt="Antes e depois do couro cabeludo após 2 sessões de EXOHAIR" loading="lazy" />
+              <figcaption><strong>EXOHAIR, 2 sessões</strong><span>Antes e depois da regeneração capilar com exossomos.</span></figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="assets/04-evolucao-3-meses.jpg" alt="Antes e depois do couro cabeludo com 3 meses de evolução no EXOHAIR" loading="lazy" />
+              <figcaption><strong>Evolução de 3 meses</strong><span>Resultado acompanhado ao longo do tratamento.</span></figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="assets/05-densidade-capilar.jpg" alt="Antes e depois mostrando aumento de densidade capilar em paciente com mais de 50 anos" loading="lazy" />
+              <figcaption><strong>Densidade capilar</strong><span>Paciente com mais de 50 anos e alopecia androgenética.</span></figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="assets/02-depoimento.jpg" alt="Depoimento de paciente sobre o resultado do EXOHAIR" loading="lazy" />
+              <figcaption><strong>Depoimento de paciente</strong><span>Relato publicado pela clínica sobre o resultado do tratamento.</span></figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="assets/06-foto.jpg" alt="Comparativo de cuidado capilar publicado pela clínica" loading="lazy" />
+              <figcaption><strong>A clínica</strong><span>Conteúdo de cuidado capilar do perfil da clínica.</span></figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="assets/01-foto.jpg" alt="Marieli Trentin no espaço da clínica" loading="lazy" />
+              <figcaption><strong>A clínica</strong><span>Marieli Trentin, responsável pelos atendimentos.</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="titulo-informacoes">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="titulo-informacoes">Informações da clínica</h2>
+          </div>
+          <div class="info-strip">
+            <div class="info-item">
+              <span class="label">Endereço</span>
+              <span>Rua Sarmento Leite, 1911, sala 6, bairro Exposição, Caxias do Sul/RS — CEP 95084-000</span>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Sarmento+Leite%2C+1911%2C+Caxias+do+Sul%2FRS" target="_blank" rel="noopener">Como chegar</a>
+            </div>
+            <div class="info-item">
+              <span class="label">Horário</span>
+              <span>Segunda a sexta, 9h às 18h30 (quarta a partir das 9h30)</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Cidade</span>
+              <span>Caxias do Sul, RS</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Instagram</span>
+              <a href="https://www.instagram.com/marielitrentin_clinic" target="_blank" rel="noopener">@marielitrentin_clinic</a>
+            </div>
+            <div class="info-item">
+              <span class="label">Agendamentos</span>
+              <a href="https://bio.site/marielitrentinbeauty" target="_blank" rel="noopener">bio.site/marielitrentinbeauty</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        Marieli Trentin · Regeneração Capilar, Sobrancelhas e Laser · Caxias do Sul, RS ·
+        <a href="https://www.instagram.com/marielitrentin_clinic" target="_blank" rel="noopener">@marielitrentin_clinic</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById("theme-toggle");
+        var label = document.getElementById("theme-toggle-label");
+        function setTheme(theme) {
+          document.documentElement.setAttribute("data-theme", theme);
+          var dark = theme === "dark";
+          btn.setAttribute("aria-pressed", dark ? "true" : "false");
+          label.textContent = dark ? "Ver versão branca" : "Ver versão preta";
+        }
+        btn.addEventListener("click", function () {
+          var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+          setTheme(current === "dark" ? "light" : "dark");
+        });
+        setTheme("light");
+      })();
+
+      (function () {
+        var chips = document.querySelectorAll(".chip[data-filter]");
+        var cards = document.querySelectorAll("#treatments-grid .card");
+        var count = document.getElementById("treatments-count");
+        var campo = document.getElementById("campo-busca");
+        var filtro = "todos";
+        function normalizar(texto) {
+          return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+        function applyFilter() {
+          var termo = campo ? normalizar(campo.value.trim()) : "";
+          var visible = 0;
+          cards.forEach(function (card) {
+            var okCat = filtro === "todos" || card.getAttribute("data-cat") === filtro;
+            var okBusca = !termo || normalizar(card.textContent).indexOf(termo) !== -1;
+            var show = okCat && okBusca;
+            card.style.display = show ? "" : "none";
+            if (show) visible++;
+          });
+          count.textContent = visible + (visible === 1 ? " item" : " itens");
+        }
+        chips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+            chip.setAttribute("aria-pressed", "true");
+            filtro = chip.getAttribute("data-filter");
+            applyFilter();
+          });
+        });
+        if (campo) campo.addEventListener("input", applyFilter);
+      })();
+    </script>
+  </body>
+</html>
